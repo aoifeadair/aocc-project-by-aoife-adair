@@ -1,49 +1,119 @@
-package ie.atu.mypackage;
+package ie.atu.bookmanager;
 
-import javafx.application.Application;
-import javafx.scene.Scene;
-import javafx.scene.control.Label;
-import javafx.scene.layout.VBox;
-import javafx.stage.Stage;
+import java.io.Serializable;
 
 /**
- * Main is the entry point of the application and builds the JavaFX GUI.
- *
- * GUIDANCE (delete these notes as you build your app):
- *  - Create a MyObjectManager to hold your objects.
- *  - Build a GUI that gives the user access to the 7 required operations:
- *    Load DB, Add Item, Delete Item, Find Item, Show Total, Save to DB, Quit.
- *  - Add a control (e.g. a Button) for each operation and, when it is clicked,
- *    call the matching MyObjectManager method.
- *  - This skeleton just opens an empty window so the project runs from day one;
- *    replace the placeholder below with your own layout and controls.
+ * Represents a book managed by the application.
  */
-public class Main extends Application {
+public class Book implements Serializable {
 
-    // TODO: create a MyObjectManager instance here to hold your objects.
+    // Required for Java serialization.
+    private static final long serialVersionUID = 1L;
+
+    // Unique ISBN identifying the book.
+    private String isbn;
+
+    // Book title.
+    private String title;
+
+    // Book author.
+    private String author;
+
+    // Publication year.
+    private int year;
+
+    // Book genre.
+    private String genre;
 
     /**
-     * Builds and shows the main window.
-     *
-     * @param stage the primary stage supplied by JavaFX
+     * Creates a Book object.
      */
-    @Override
-    public void start(Stage stage) {
-        // TODO: replace this placeholder with your buttons/layout and wire
-        //       each button to a MyObjectManager method.
-        VBox root = new VBox(new Label("Items Application Manager — build your GUI here!"));
+    public Book(String isbn, String title, String author,
+                int year, String genre) {
 
-        stage.setTitle("Items Application Manager");
-        stage.setScene(new Scene(root, 600, 400));
-        stage.show();
+        this.isbn = isbn;
+        this.title = title;
+        this.author = author;
+        this.year = year;
+        this.genre = genre;
     }
 
     /**
-     * Launches the JavaFX application.
-     *
-     * @param args command-line arguments (not used)
+     * Returns the ISBN.
      */
-    public static void main(String[] args) {
-        launch(args);
+    public String getIsbn() {
+        return isbn;
+    }
+
+    /**
+     * Returns the title.
+     */
+    public String getTitle() {
+        return title;
+    }
+
+    /**
+     * Returns the author.
+     */
+    public String getAuthor() {
+        return author;
+    }
+
+    /**
+     * Returns the publication year.
+     */
+    public int getYear() {
+        return year;
+    }
+
+    /**
+     * Returns the genre.
+     */
+    public String getGenre() {
+        return genre;
+    }
+
+    /**
+     * Changes the ISBN.
+     */
+    public void setIsbn(String isbn) {
+        this.isbn = isbn;
+    }
+
+    /**
+     * Changes the title.
+     */
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    /**
+     * Changes the author.
+     */
+    public void setAuthor(String author) {
+        this.author = author;
+    }
+
+    /**
+     * Changes the publication year.
+     */
+    public void setYear(int year) {
+        this.year = year;
+    }
+
+    /**
+     * Changes the genre.
+     */
+    public void setGenre(String genre) {
+        this.genre = genre;
+    }
+
+    /**
+     * Returns readable book information.
+     */
+    @Override
+    public String toString() {
+        return isbn + " - " + title + " - "
+                + author + " - " + year + " - " + genre;
     }
 }
